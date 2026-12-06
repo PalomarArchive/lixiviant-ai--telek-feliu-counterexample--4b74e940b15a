@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TelekFeliu.N5_rank_one",
+    "TelekFeliu.N5_conservative",
+    "TelekFeliu.W5_conservation",
+    "TelekFeliu.N5_no_relevant_boundary_steady_states",
+    "TelekFeliu.E5_flux",
+    "TelekFeliu.E5_generates",
+    "TelekFeliu.E5_extreme",
+    "TelekFeliu.crit5_eq",
+    "TelekFeliu.N5_strict_separating_hyperplane",
+    "TelekFeliu.N5_closure_property",
+    "TelekFeliu.N5_Omega_nonempty",
+    "TelekFeliu.N5_not_contractible"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

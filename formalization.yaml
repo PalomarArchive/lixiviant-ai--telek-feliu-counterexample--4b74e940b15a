@@ -1,0 +1,202 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A 5-Reaction Counterexample to the Telek–Feliu Contractibility Conjecture"
+  description: >-
+    This Lean formalization gives a counterexample to the Telek–Feliu conjecture
+    on the topology of the multistationarity region of a mass-action network.
+    The explicit network has three species, five reactions and stoichiometric
+    rank one. The proofs exhibit a positive conservation law, exclude relevant
+    boundary steady states at positive rates, and certify six generators of the
+    flux cone and their extremality. The determinant expansion of the critical
+    polynomial yields a strict separating hyperplane, and the negative locus
+    satisfies the required closure condition in the positive orthant. The
+    parameter region admitting two distinct positive steady states in one
+    compatibility class is nonempty and is not contractible in its subspace
+    topology. The note obtains path connectedness from published theorems of
+    Telek and Feliu.
+  authors:
+    - "Michael Mislan"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Michael Mislan"
+
+classification:
+  arxiv: ["q-bio.MN", "math.DS"]
+  msc2020: ["92C42", "37N25", "14P10", "55P10", "68V20"]
+
+sources:
+  - title: "A 5-Reaction Counterexample to the Telek–Feliu Contractibility Conjecture"
+    authors:
+      - "Michael Mislan"
+    type: original-proof
+    relationship: other
+    location: "Accompanying note of the same title, Sections 1 and 2"
+    note: >-
+      The counterexample and its proof are first presented by this repository
+      and the accompanying note. The Lean proof follows the argument of
+      Section 2 of the note.
+  - title: "Topological descriptors of the parameter region of multistationarity: Deciding upon connectivity"
+    authors:
+      - "Máté L. Telek"
+      - "Elisenda Feliu"
+    type: article
+    id: "https://doi.org/10.1371/journal.pcbi.1010970"
+    location: "PLOS Computational Biology 19(3): e1010970 (2023). Theorems 2 and 3; the conjecture is in the Discussion."
+    relationship: background
+    note: >-
+      Source of the definitions, of the hypotheses verified here and of the
+      conjecture that is refuted. Theorems 2 and 3 themselves are not
+      formalized.
+    author_endorsement: not-contacted
+  - title: "A generalization of Descartes' rule of signs to hypersurfaces"
+    authors:
+      - "Elisenda Feliu"
+      - "Máté L. Telek"
+    type: article
+    location: "Advances in Mathematics 408 (2022), 108582"
+    relationship: background
+    note: "Source of the strict separating hyperplane criterion. Not formalized."
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized, for the explicit network N5 and the conservation matrix W5:
+    stoichiometric rank one; the positive conservation law (1,1,1) and W5 N = 0;
+    absence of relevant boundary steady states; generation of the flux cone by
+    the six flux vectors used in the critical polynomial, and their
+    extremality; the expansion of the critical
+    polynomial, defined literally as minus the determinant of the Jacobian in
+    convex parameters with two rows replaced by W5; a strict separating
+    hyperplane of its support; the closure property of its negative locus in
+    the positive orthant; nonemptiness of the multistationarity region; and
+    the main theorem that the multistationarity region, defined literally as
+    the set of (kappa, c) with at least two positive steady states in the
+    class c and given the subspace topology, is not a ContractibleSpace.
+    Not formalized: Theorems 2 and 3 of Telek and Feliu, and therefore path
+    connectedness of the multistationarity region of N5, which the note
+    obtains by citing those theorems; and Remark 3.1 of the note (the convex
+    hulls of the positive and negative supports meet), which is read off from
+    the formalized expansion of the critical polynomial. Figure 1(c) is a numerical
+    illustration outside the formal proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-agent proof development under the direction of Michael Mislan.
+        The agent found the certified loop by exact rational search, wrote the
+        Lean proofs, and compiled them with Lean and Mathlib.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The agent was given the network, the conjecture and the packaging
+        requirements, and was asked for a self-contained elementary proof.
+  spend_usd: "subscription-based"
+  notes: >-
+    The network was found in earlier AI-assisted exploratory work directed by
+    the author; a complete model and cost history of that search is
+    unavailable. The elementary proof, the explicit loop, the Lean development
+    and the accompanying note were produced by an AI agent and are
+    released under the author's responsibility. OpenAI Codex prepared the
+    registry release and ran the submission checks.
+
+fidelity:
+  divergences: >-
+    Telek and Feliu take the parameter space to be the positive orthant times
+    R^(n-s); Network.Omega is the same set, viewed as a subspace of
+    R^r x R^(n-s), which has the same topology. Conservativity is stated
+    through the explicit law (1,1,1) and implies dissipativity; dissipativity
+    is not defined separately. The support of the critical polynomial is
+    represented by the integer coefficient table critCoeff, which crit5_eq
+    proves equal to the determinant definition. No other divergences known.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    All twelve statements are checked by the Lean kernel and depend only on
+    propext, Classical.choice and Quot.sound. The AI agent that wrote the
+    proofs also compared the statements in Challenge.lean with the definitions
+    of Telek and Feliu; this is a self-assessment by the author and the agent.
+    No independent statement review, human review or peer review has taken
+    place.
+
+alignment:
+  namespace: "TelekFeliu"
+  statements:
+    - source: "Note, Lemma 2.1(i); Telek-Feliu hypothesis: conservative (dissipative) network"
+      lean: "TelekFeliu.N5_rank_one"
+      module: "Solution"
+      status: "proved"
+      note: "The stoichiometric matrix has rank one."
+    - source: "Note, Lemma 2.1(i)"
+      lean: "TelekFeliu.N5_conservative"
+      module: "Solution"
+      status: "proved"
+      note: "(1,1,1) N = 0."
+    - source: "Note, Section 2.1"
+      lean: "TelekFeliu.W5_conservation"
+      module: "Solution"
+      status: "proved"
+      note: "W5 N = 0 for the row-reduced matrix W5."
+    - source: "Note, Lemma 2.1(ii); Telek-Feliu hypothesis: no relevant boundary steady states"
+      lean: "TelekFeliu.N5_no_relevant_boundary_steady_states"
+      module: "Solution"
+      status: "proved"
+      note: "Stated for every positive rate vector and every boundary point whose class meets the positive orthant."
+    - source: "Note, Lemma 2.1(iii)"
+      lean: "TelekFeliu.E5_flux"
+      module: "Solution"
+      status: "proved"
+      note: "The columns of E5 lie in ker N."
+    - source: "Note, Lemma 2.1(iii)"
+      lean: "TelekFeliu.E5_generates"
+      module: "Solution"
+      status: "proved"
+      note: "Every nonnegative flux is a nonnegative combination of the columns of E5, and every positive flux a positive combination."
+    - source: "Note, Lemma 2.1(iii)"
+      lean: "TelekFeliu.E5_extreme"
+      module: "Solution"
+      status: "proved"
+      note: "Each column of E5 is extreme in the flux cone. With E5_generates, the columns are exactly its extreme rays."
+    - source: "Note, equation (6)"
+      lean: "TelekFeliu.crit5_eq"
+      module: "Solution"
+      status: "proved"
+      note: "The determinant definition equals the explicit polynomial with coefficient table critCoeff."
+    - source: "Note, Lemma 2.1(iii); Telek-Feliu Theorem 3 hypothesis"
+      lean: "TelekFeliu.N5_strict_separating_hyperplane"
+      module: "Solution"
+      status: "proved"
+      note: "Weight 1 on h_K, weight -1 on lambda_OC and lambda_OD, threshold 0."
+    - source: "Note, remark after Lemma 2.1; Telek-Feliu Theorem 2 hypothesis"
+      lean: "TelekFeliu.N5_closure_property"
+      module: "Solution"
+      status: "proved"
+      note: "The nonpositive locus in the positive orthant lies in the closure of the negative locus."
+    - source: "Note, Theorem 2.5"
+      lean: "TelekFeliu.N5_Omega_nonempty"
+      module: "Solution"
+      status: "proved"
+      note: "The multistationarity region is nonempty."
+    - source: "Note, Theorems 1.2 and 2.5"
+      lean: "TelekFeliu.N5_not_contractible"
+      module: "Solution"
+      status: "proved"
+      note: "Main theorem. Path connectedness, which Theorem 1.2 also asserts, is cited from Telek and Feliu and is not formalized."
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib; the winding argument uses Mathlib's covering
+  space theory for the complex exponential. The author thanks M. L. Telek and
+  E. Feliu, whose theorems and precisely stated conjecture made this work
+  possible.
